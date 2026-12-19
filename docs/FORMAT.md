@@ -1,0 +1,2 @@
+# DLC v1
+Little endian. Header `<8sQQQ`: DLOCA001, Anzahl Records, Metadatenlänge, absoluter Pooloffset. UTF-8 JSON-Metadaten unmittelbar danach. Records `<QQQqB7x`: relativer Pooloffset, Pfadlänge, Größe, mtime ns, Ordnerflag, Padding (40 Bytes). Pool enthält rohe Dateisystem-Pfadbytes. Keine Kompression. Atomarer Austausch nach fsync. Kein separater Suchindex in v1; lineare mmap-Suche. Keine Prüfsumme in v1.
